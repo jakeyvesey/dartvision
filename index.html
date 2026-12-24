@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DARTVISION</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">DART<span>VISION</span></div><div class="live"><i></i> CAMERA DART TRACKING</div></header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">SMART DARTS COMPANION</p><h1>Play sharper.<br><em>Score smarter.</em></h1><p class="sub">Camera-assisted scoring, live match play and quick-fire challenges.</p></div>
+    <div class="scorebox"><small>CURRENT SCORE</small><strong id="score">501</strong><small id="gameLabel">501 · 3 DARTS</small></div>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><p class="eyebrow">01 / CAMERA</p><h2>Board view</h2></div><span class="pill" id="cameraStatus">CAMERA OFF</span></div>
+    <div class="camera-wrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="camera-placeholder" id="placeholder"><div class="target-icon">◎</div><b>Your board goes here</b><span>Mount your iPhone so the whole board is visible.</span></div>
+    </div>
+    <div class="actions"><button class="primary" id="startCamera">Start camera</button><button class="secondary" id="stopCamera" disabled>Stop</button></div>
+    <p class="hint" id="cameraHint">Allow camera access when Safari asks. Use a steady mount, good lighting and keep the full board in frame.</p>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><p class="eyebrow">02 / SETUP</p><h2>Calibrate your board</h2></div><span class="pill">ONE-TIME SETUP</span></div>
+    <p class="bodycopy">Tap the four outer edges of the scoring area in this order: top, right, bottom, left. This helps the prototype map the camera view to a dartboard.</p>
+    <div class="calibration"><div class="cal-status" id="calStatus">0 of 4 points set</div><button class="secondary" id="calibrate" disabled>Start calibration</button><button class="textbtn" id="resetCal">Reset points</button></div>
+    <p class="hint">Calibration is a rough setup aid. Keep the camera fixed after calibrating.</p>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><p class="eyebrow">03 / DETECTION</p><h2>Check the last throw</h2></div><span class="pill" id="detectStatus">WAITING</span></div>
+    <p class="bodycopy">Capture a clear view before a throw, then capture again after the dart lands. The app compares the frames and looks for a new visual change.</p>
+    <div class="actions"><button class="secondary" id="baseline" disabled>Capture empty board</button><button class="primary" id="analyze" disabled>Find new dart</button></div>
+    <div class="result" id="result"><span class="resultlabel">LATEST ESTIMATE</span><strong id="estimate">—</strong><span id="estimateNote">Start the camera and calibrate the board first.</span></div>
+    <div class="actions"><button class="primary" id="confirm" disabled>Confirm score</button><button class="secondary" id="miss" disabled>Mark as miss</button></div>
+    <p class="hint">Prototype detection only: lighting changes, shadows, hand movement and existing darts can confuse it. Always check the suggested result.</p>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><p class="eyebrow">04 / GAME</p><h2>Match control</h2></div><span class="pill">301 / 501</span></div>
+    <div class="game-controls"><label>Starting score<select id="starting"><option>501</option><option>301</option></select></label><label>Game mode<select id="mode"><option value="x01">X01</option><option value="practice">Practice</option></select></label></div>
+    <div class="turn"><div><small>THIS VISIT</small><strong id="visit">0</strong></div><div><small>DARTS LEFT</small><strong id="dartsLeft">3</strong></div><button class="secondary" id="undo" disabled>Undo</button></div>
+    <button class="textbtn" id="newGame">New game</button>
+  </section>
+
+  <section class="panel minigame">
+    <div><p class="eyebrow">BONUS MODE</p><h2>Beat the clock.</h2><p class="bodycopy">A quick challenge for your next practice session.</p></div>
+    <button class="primary" id="challenge">Start challenge</button>
+    <div id="challengeText" class="challenge-text">Hit 20, 19 and 18 — one dart each.</div>
+  </section>
+</main>
+<footer>DARTVISION · CAMERA-ASSISTED PROTOTYPE <span>BUILT TO PLAY</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

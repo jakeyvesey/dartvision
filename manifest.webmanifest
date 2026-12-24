@@ -1,0 +1,9 @@
+{
+  "name": "DARTVISION",
+  "short_name": "DARTVISION",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10151d",
+  "theme_color": "#10151d",
+  "description": "Camera-assisted darts scoring prototype"
+}
